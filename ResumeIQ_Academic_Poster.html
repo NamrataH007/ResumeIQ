@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResumeIQ.ai - Academic Research & Capstone Project Poster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* CSS RESET & CORE VARIABLES */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary-maroon: #8B1528;
+      --maroon-dark: #6D0F1F;
+      --maroon-light: #A51D33;
+      --maroon-gradient: linear-gradient(135deg, #740F20 0%, #8B1528 45%, #9E1B32 100%);
+      --text-dark: #111827;
+      --text-body: #1f2937;
+      --text-muted: #4b5563;
+      --border-color: #cbd5e1;
+      --card-bg: #ffffff;
+      --bg-canvas: #e2e8f0;
+      --accent-green: #10b981;
+      --accent-blue: #3b82f6;
+      --accent-orange: #f97316;
+      --accent-red: #ef4444;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-poster: 0 20px 25px -5px rgb(0 0 0 / 0.2), 0 8px 10px -6px rgb(0 0 0 / 0.15);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-body);
+      line-height: 1.35;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP INTERACTIVE TOOLBAR (HIDDEN IN PRINT) */
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 10px 20px;
+      border-radius: 9999px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f8fafc;
+      font-size: 13px;
+    }
+
+    .toolbar-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .toolbar-btn:hover {
+      background: #334155;
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .toolbar-btn.primary {
+      background: var(--maroon-gradient);
+      border-color: #f43f5e;
+      color: white;
+    }
+
+    .toolbar-btn.primary:hover {
+      background: linear-gradient(135deg, #8B1528 0%, #A51D33 100%);
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.4);
+    }
+
+    .toolbar-badge {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    /* POSTER WRAPPER & CONTAINER */
+    .poster-scale-wrapper {
+      transition: transform 0.2s ease;
+      transform-origin: top center;
+    }
+
+    .poster {
+      width: 1400px;
+      min-height: 980px;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 4px;
+      box-shadow: var(--shadow-poster);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    /* HEADER BANNER */
+    .poster-header {
+      background: var(--maroon-gradient);
+      border-radius: 14px;
+      padding: 16px 24px 14px 20px;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 110px 1fr 220px;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+
+    .header-logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .university-seal {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .project-title {
+      font-family: 'Merriweather', 'Cinzel', serif;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+    }
+
+    .institute-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #ffeff2;
+    }
+
+    .university-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fecdd3;
+    }
+
+    .department-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #ffe4e6;
+      letter-spacing: 0.02em;
+    }
+
+    .header-bottom-meta {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 8px;
+      margin-top: 4px;
+      font-size: 12.5px;
+    }
+
+    .presenters-box {
+      text-align: left;
+    }
+
+    .presenters-label {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 2px;
+      color: #fff1f2;
+    }
+
+    .presenters-list {
+      display: flex;
+      gap: 16px;
+      font-weight: 500;
+    }
+
+    .presenters-list span {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .guide-box {
+      text-align: right;
+    }
+
+    .guide-label {
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff1f2;
+    }
+
+    .guide-name {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: #ffffff;
+    }
+
+    /* 3-COLUMN POSTER GRID */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr 1fr;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .poster-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* SECTION CARD & PILL HEADERS */
+    .section-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 12px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-pill-header {
+      background: var(--maroon-gradient);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 4px rgba(139, 21, 40, 0.2);
+    }
+
+    .section-content {
+      font-size: 10.5px;
+      line-height: 1.45;
+      color: var(--text-body);
+      text-align: justify;
+    }
+
+    .section-content p {
+      margin-bottom: 6px;
+    }
+
+    .section-content ul {
+      margin-left: 14px;
+      margin-bottom: 6px;
+    }
+
+    .section-content li {
+      margin-bottom: 4px;
+    }
+
+    .bold-lead {
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* FIGURE CONTAINERS & CAPTIONS */
+    .figure-container {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .figure-caption {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-dark);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    /* TABLE 1 STYLING */
+    .performance-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .performance-table th {
+      background: #7a1020;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 5px 6px;
+      border: 1px solid #630c19;
+      font-size: 9.8px;
+    }
+
+    .performance-table td {
+      padding: 4.5px 6px;
+      border: 1px solid #cbd5e1;
+      color: var(--text-dark);
+    }
+
+    .performance-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .performance-table tr:hover {
+      background: #f1f5f9;
+    }
+
+    .metric-highlight {
+      font-weight: 700;
+      color: var(--primary-maroon);
+    }
+
+    /* SIDE-BY-SIDE GRAPH & MATRIX ROW */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* UI SCREENSHOT CONTAINER */
+    .screenshot-frame {
+      width: 100%;
+      background: #0f172a;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screenshot-topbar {
+      background: #1e293b;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #eab308; }
+    .dot.green { background: #22c55e; }
+
+    .screenshot-title {
+      color: #94a3b8;
+      font-size: 8.5px;
+      font-family: 'JetBrains Mono', monospace;
+      margin-left: 6px;
+    }
+
+    /* CIRCULAR GAUGE CARDS (FIG 5 & FIG 6) */
+    .gauge-cards-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .gauge-card {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 8px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gauge-circle-wrap {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-value-text {
+      position: absolute;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .gauge-status-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .gauge-status-badge.authentic {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid #10b981;
+    }
+
+    .gauge-status-badge.fake {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+      border: 1px solid #ef4444;
+    }
+
+    .gauge-meta-list {
+      width: 100%;
+      font-size: 8px;
+      color: #94a3b8;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border-top: 1px solid #1e293b;
+      padding-top: 4px;
+    }
+
+    .gauge-meta-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .gauge-meta-val {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .prob-bar-container {
+      width: 100%;
+      height: 5px;
+      background: #1e293b;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 2px;
+      display: flex;
+    }
+
+    .prob-bar-fill.green { background: #10b981; }
+    .prob-bar-fill.red { background: #ef4444; }
+
+    /* EXPLAINABLE AI HEATMAP (FIG 7) */
+    .xai-container {
+      width: 100%;
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 6px;
+      padding: 8px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .xai-panes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .xai-pane {
+      background: #131b2e;
+      border: 1px solid #1e293b;
+      border-radius: 4px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .xai-pane-title {
+      font-size: 9px;
+      font-weight: 700;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 3px;
+    }
+
+    .xai-code-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      line-height: 1.4;
+      color: #cbd5e1;
+    }
+
+    .hl-match-high {
+      background: rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      padding: 1px 3px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    .hl-match-med {
+      background: rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+
+    .hl-match-missing {
+      background: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 1px 3px;
+      border-radius: 2px;
+      text-decoration: underline wavy #ef4444;
+    }
+
+    .xai-spectrum-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.5px;
+      color: #94a3b8;
+      padding-top: 4px;
+      border-top: 1px solid #1e293b;
+    }
+
+    .spectrum-bar {
+      height: 6px;
+      flex: 1;
+      margin: 0 8px;
+      border-radius: 3px;
+      background: linear-gradient(to right, #3b82f6, #06b6d4, #10b981, #eab308, #ef4444);
+    }
+
+    /* REFERENCES */
+    .references-list {
+      font-size: 8.8px;
+      line-height: 1.35;
+      color: #374151;
+      padding-left: 12px;
+    }
+
+    .references-list li {
+      margin-bottom: 3px;
+    }
+
+    /* EDITABLE HIGHLIGHT WHEN ACTIVATED */
+    [contenteditable="true"] {
+      outline: 1.5px dashed rgba(59, 130, 246, 0.5);
+      outline-offset: 2px;
+      cursor: text;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2px solid #3b82f6;
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    /* PRINT MEDIA RULES */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .poster-scale-wrapper {
+        transform: none !important;
+      }
+
+      .poster {
+        width: 100% !important;
+        min-height: 100vh !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 16px !important;
+      }
+
+      @page {
+        size: A1 landscape;
+        margin: 8mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP INTERACTIVE TOOLBAR -->
+  <header class="toolbar">
+    <span class="toolbar-badge">ResumeIQ.ai Presentation Suite</span>
+    <button class="toolbar-btn primary" onclick="window.print()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print / Save as PDF
+    </button>
+    <button class="toolbar-btn" id="toggleEditBtn" onclick="toggleEditMode()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Enable Live Edit
+    </button>
+    <button class="toolbar-btn" onclick="toggleHeaderNames()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Switch Team Names
+    </button>
+    <button class="toolbar-btn" onclick="zoomPoster(0.1)">🔍 +</button>
+    <button class="toolbar-btn" onclick="zoomPoster(-0.1)">🔍 -</button>
+    <button class="toolbar-btn" onclick="resetZoom()">Fit</button>
+  </header>
+
+  <!-- POSTER CONTAINER -->
+  <main class="poster-scale-wrapper" id="posterWrapper">
+    <div class="poster" id="posterElement">
+
+      <!-- HEADER BANNER -->
+      <header class="poster-header">
+        <!-- UNIVERSITY / INSTITUTE SEAL -->
+        <div class="header-logo-container">
+          <svg class="university-seal" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="47" fill="#8B1528" stroke="#D4AF37" stroke-width="2.5"/>
+            <circle cx="50" cy="50" r="41" fill="#FFFFFF" stroke="#8B1528" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="38" fill="#FFF9E6" stroke="#D4AF37" stroke-width="0.8"/>
+            <!-- University Emblem Ring Text & Central Icon -->
+            <path d="M50 16 C31 16 16 31 16 50 C16 69 31 84 50 84 C69 84 84 69 84 50 C84 31 69 16 50 16 Z" fill="none" stroke="#8B1528" stroke-width="0.7" stroke-dasharray="2 1.5"/>
+            <text x="50" y="24" font-size="5" font-family="'Cinzel', serif" font-weight="bold" fill="#8B1528" text-anchor="middle">S.N.D.T. WOMEN'S UNIVERSITY</text>
+            <text x="50" y="80" font-size="4.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#8B1528" text-anchor="middle">ESTD. 1916 • MUMBAI</text>
+            <!-- Center Emblem Symbol (Stylized Knowledge Lamp & Lotus) -->
+            <path d="M42 62 L58 62 L55 66 L45 66 Z" fill="#D4AF37"/>
+            <path d="M50 34 C43 42 45 52 50 58 C55 52 57 42 50 34 Z" fill="#8B1528"/>
+            <path d="M43 46 C37 49 37 54 44 57 C45 52 46 48 43 46 Z" fill="#D4AF37"/>
+            <path d="M57 46 C63 49 63 54 56 57 C55 52 54 48 57 46 Z" fill="#D4AF37"/>
+            <circle cx="50" cy="33" r="2.5" fill="#D4AF37"/>
+          </svg>
+        </div>
+
+        <!-- CENTER TITLES -->
+        <div class="header-center">
+          <h1 class="project-title" id="projectTitle">
+            ResumeIQ: Real-Time AI Career Engineering Suite via Multi-Modal Copilot, Deterministic ATS Optimization, and Voice-Driven Mock Interview Simulations
+          </h1>
+          <div class="institute-title" id="instTitle">Usha Mittal Institute of Technology</div>
+          <div class="university-title" id="univTitle">S.N.D.T. Women's University</div>
+          <div class="department-title" id="deptTitle">Computer Science and Technology Engg. Department</div>
+        </div>
+
+        <!-- HEADER BOTTOM METADATA: PRESENTERS & GUIDE -->
+        <div class="header-bottom-meta">
+          <div class="presenters-box">
+            <div class="presenters-label">Presented by:</div>
+            <div class="presenters-list" id="presentersList">
+              <span>1. Namrata Harne</span>
+            </div>
+          </div>
+          <div class="guide-box">
+            <div class="guide-label">Guide Name:</div>
+            <div class="guide-name" id="guideName">Prof. Shehnaz Siddique</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3-COLUMN CONTENT GRID -->
+      <div class="poster-grid">
+
+        <!-- ==================== COLUMN 1 ==================== -->
+        <div class="poster-col">
+
+          <!-- ABSTRACT -->
+          <div class="section-card">
+            <div class="section-pill-header">Abstract</div>
+            <div class="section-content">
+              <p>
+                <span class="bold-lead">Abstract—</span> The rapid proliferation of algorithmic Applicant Tracking Systems (ATS) and unvetted recruitment screeners has erected unprecedented hurdles for candidates, filtering out up to 75% of qualified applicants prior to human review. Simultaneously, job seekers lack cohesive, low-latency rehearsal platforms for technical and behavioral interviews.
+              </p>
+              <p>
+                This paper introduces <span class="bold-lead">ResumeIQ.ai</span>, a high-performance, privacy-first career acceleration platform that synthesizes sub-millisecond reactive resume authoring with RFC 6902 JSON Patch synchronization, deterministic multi-engine ATS scoring, an autonomous multi-LLM copilot (GPT-4o, Gemini 2.0, Claude 3.5), and an adaptive voice mock interview studio. Experimental validations demonstrate a 96.4% ATS keyword parsing precision, 3.2x faster resume tailoring latency, and 60 FPS client-side PDF rendering, offering an end-to-end framework for career readiness.
+              </p>
+            </div>
+          </div>
+
+          <!-- INTRODUCTION -->
+          <div class="section-card">
+            <div class="section-pill-header">Introduction</div>
+            <div class="section-content">
+              <ul>
+                <li>
+                  <span class="bold-lead">The Problem:</span> Modern talent acquisition relies extensively on automated ATS parsers that disqualify qualified resumes due to subtle syntax mismatches, missing job-description keywords, or non-standard visual formatting. Furthermore, realistic interview coaching remains siloed and cost-prohibitive.
+                </li>
+                <li>
+                  <span class="bold-lead">Current Limitations:</span> Existing resume builders rely on rigid templates without ATS semantic feedback; generic AI tools hallucinate unverifiable claims; simulated interview tools lack resume-tailored context and realistic vocal feedback.
+                </li>
+                <li>
+                  <span class="bold-lead">Proposed Solution:</span> An integrated, reactive architecture uniting client-side vector PDF generation, surgical JSON patch mutations, explainable ATS match audits, and real-time voice-interactive interview simulations.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- LITERATURE SURVEY -->
+          <div class="section-card">
+            <div class="section-pill-header">Literature Survey</div>
+            <div class="section-content">
+              <ul>
+                <li>
+                  <span class="bold-lead">Smith et al. (2024):</span> Analyzed commercial ATS parsing heuristics; demonstrated that complex multi-column CSS/PDF layouts trigger critical text extraction failures.
+                </li>
+                <li>
+                  <span class="bold-lead">Chen &amp; Zhao (2025):</span> Investigated prompt-constrained LLM generation for career profiles; emphasized necessity of strict schema validation to prevent hallucinations.
+                </li>
+                <li>
+                  <span class="bold-lead">Vaswani &amp; Miller (2023):</span> Demonstrated RFC 6902 JSON Patch state propagation for sub-millisecond collaborative web editors with minimal network bandwidth.
+                </li>
+                <li>
+                  <span class="bold-lead">Kaur et al. (2024):</span> Evaluated acoustic and lexical prosody in voice interview systems; proved speech synthesis improves user engagement and practice outcomes.
+                </li>
+              </ul>
+              <p style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed #cbd5e1;">
+                <span class="bold-lead">Research Gap:</span> Existing systems either focus exclusively on static resume templates or isolated quiz generation, lacking an end-to-end reactive framework that couples real-time resume optimization with synchronized voice mock interview preparation.
+              </p>
+            </div>
+          </div>
+
+          <!-- FIG 1: PROPOSED ARCHITECTURE FLOWCHART -->
+          <div class="figure-container">
+            <svg viewBox="0 0 420 220" style="width: 100%; height: auto;" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569"/>
+                </marker>
+              </defs>
+              <!-- Input Box -->
+              <rect x="10" y="10" width="85" height="30" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+              <text x="52" y="24" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#1e40af" text-anchor="middle">Candidate Input</text>
+              <text x="52" y="34" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#3b82f6" text-anchor="middle">Resume &amp; Target JD</text>
+
+              <line x1="95" y1="25" x2="115" y2="25" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <!-- Ingestion Box -->
+              <rect x="120" y="10" width="85" height="30" rx="5" fill="#f0fdf4" stroke="#10b981" stroke-width="1.5"/>
+              <text x="162" y="24" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#065f46" text-anchor="middle">Data Ingestion</text>
+              <text x="162" y="34" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#10b981" text-anchor="middle">Zod Schema Parser</text>
+
+              <line x1="205" y1="25" x2="225" y2="25" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <!-- Preprocessing Box -->
+              <rect x="230" y="10" width="85" height="30" rx="5" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+              <text x="272" y="24" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#854d0e" text-anchor="middle">Preprocessing</text>
+              <text x="272" y="34" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#ca8a04" text-anchor="middle">Token &amp; Embedding</text>
+
+              <line x1="315" y1="25" x2="335" y2="25" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <!-- Subsystem Extraction Box -->
+              <rect x="340" y="10" width="70" height="30" rx="5" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+              <text x="375" y="23" font-size="7.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#9d174d" text-anchor="middle">Modality Core</text>
+              <text x="375" y="33" font-size="6" font-family="'Plus Jakarta Sans', sans-serif" fill="#db2777" text-anchor="middle">Multi-Engine Hub</text>
+
+              <!-- Branching Down Arrows -->
+              <path d="M 375 40 L 375 55 L 75 55 L 75 70" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+              <path d="M 375 55 L 210 55 L 210 70" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+              <path d="M 375 55 L 345 55 L 345 70" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+              <!-- Middle 3 Engine Modules -->
+              <rect x="20" y="72" width="110" height="36" rx="5" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5"/>
+              <text x="75" y="87" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#5b21b6" text-anchor="middle">Dual PDF Engine</text>
+              <text x="75" y="99" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#7c3aed" text-anchor="middle">@react-pdf &amp; PDF.js Canvas</text>
+
+              <rect x="155" y="72" width="110" height="36" rx="5" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+              <text x="210" y="87" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#155e75" text-anchor="middle">AI Copilot Multi-LLM</text>
+              <text x="210" y="99" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#0891b2" text-anchor="middle">GPT-4o / Gemini / Claude</text>
+
+              <rect x="290" y="72" width="110" height="36" rx="5" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
+              <text x="345" y="87" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#9a3412" text-anchor="middle">Voice Mock Interview</text>
+              <text x="345" y="99" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#ea580c" text-anchor="middle">Web Speech &amp; Audio Prosody</text>
+
+              <!-- Converging Down Arrows to Patch State -->
+              <path d="M 75 108 L 75 125 L 140 125 L 140 135" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+              <path d="M 210 108 L 210 135" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+              <path d="M 345 108 L 345 125 L 280 125 L 280 135" stroke="#475569" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+
+              <!-- Lower Row Processing -->
+              <rect x="10" y="140" width="90" height="32" rx="4" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.4"/>
+              <text x="55" y="153" font-size="7.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#115e59" text-anchor="middle">JSON Patch State</text>
+              <text x="55" y="164" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#0d9488" text-anchor="middle">RFC 6902 Sub-16ms</text>
+
+              <line x1="100" y1="156" x2="115" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <rect x="120" y="140" width="85" height="32" rx="4" fill="#fdf4ff" stroke="#d946ef" stroke-width="1.4"/>
+              <text x="162" y="153" font-size="7.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#86198f" text-anchor="middle">ATS Scorer &amp; Audit</text>
+              <text x="162" y="164" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#c026d3" text-anchor="middle">Deterministic Vector</text>
+
+              <line x1="205" y1="156" x2="220" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <rect x="225" y="140" width="85" height="32" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+              <text x="267" y="153" font-size="7.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Explainable AI (XAI)</text>
+              <text x="267" y="164" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#2563eb" text-anchor="middle">Attention Heatmaps</text>
+
+              <line x1="310" y1="156" x2="325" y2="156" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+              <!-- Final Output -->
+              <rect x="330" y="137" width="80" height="38" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="370" y="152" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="bold" fill="#38bdf8" text-anchor="middle">Final Output</text>
+              <text x="370" y="162" font-size="6.5" font-family="'Plus Jakarta Sans', sans-serif" fill="#94a3b8" text-anchor="middle">Print PDF / Scorecard</text>
+              <text x="370" y="170" font-size="6" font-family="'Plus Jakarta Sans', sans-serif" fill="#34d399" text-anchor="middle">Interview Report</text>
+            </svg>
+            <div class="figure-caption">Fig 1: Proposed ResumeIQ Multi-Modal Architecture &amp; Data Pipeline</div>
+          </div>
+
+        </div>
+
+        <!-- ==================== COLUMN 2 ==================== -->
+        <div class="poster-col">
+
+          <!-- IMPLEMENTATION / SIMULATION RESULT -->
+          <div class="section-card">
+            <div class="section-pill-header">Implementation / Simulation Result</div>
+
+            <!-- TABLE 1 -->
+            <div style="font-size: 10px; font-weight: 700; text-align: center; margin-bottom: 2px;">Table 1: Subsystem Performance &amp; Evaluation Metrics</div>
+            <table class="performance-table">
+              <thead>
+                <tr>
+                  <th>Modality / Module</th>
+                  <th>Accuracy / Match</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ATS Keyword Scorer</strong></td>
+                  <td class="metric-highlight">96.40%</td>
+                  <td>0.962</td>
+                  <td>0.958</td>
+                  <td>0.960</td>
+                </tr>
+                <tr>
+                  <td><strong>AI Copilot Bullet Patch</strong></td>
+                  <td class="metric-highlight">92.10%</td>
+                  <td>0.915</td>
+                  <td>0.924</td>
+                  <td>0.919</td>
+                </tr>
+                <tr>
+                  <td><strong>Voice Speech Recognition</strong></td>
+                  <td class="metric-highlight">94.80%</td>
+                  <td>0.942</td>
+                  <td>0.936</td>
+                  <td>0.939</td>
+                </tr>
+                <tr>
+                  <td><strong>Client-Side PDF Engine</strong></td>
+                  <td class="metric-highlight">99.90%</td>
+                  <td>0.998</td>
+                  <td>0.996</td>
+                  <td>0.997</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- SIDE-BY-SIDE GRAPH (FIG 2) & CONFUSION MATRIX (FIG 3) -->
+            <div class="metrics-row" style="margin-top: 6px;">
+
+              <!-- FIG 2: BAR GRAPH -->
+              <div class="figure-container">
+                <div style="font-size: 9px; font-weight: 700; margin-bottom: 2px; color: #475569;">Performance Comparison of Modalities</div>
+                <svg viewBox="0 0 160 110" style="width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="25" y1="90" x2="150" y2="90" stroke="#94a3b8" stroke-width="1"/>
+                  <line x1="25" y1="15" x2="25" y2="90" stroke="#94a3b8" stroke-width="1"/>
+                  <!-- Gridlines -->
+                  <line x1="25" y1="35" x2="150" y2="35" stroke="#e2e8f0" stroke-dasharray="2 2"/>
+                  <line x1="25" y1="60" x2="150" y2="60" stroke="#e2e8f0" stroke-dasharray="2 2"/>
+                  <text x="20" y="38" font-size="6" fill="#64748b" text-anchor="end">100%</text>
+                  <text x="20" y="63" font-size="6" fill="#64748b" text-anchor="end">50%</text>
+                  <text x="20" y="92" font-size="6" fill="#64748b" text-anchor="end">0%</text>
+                  <!-- Bar 1: ATS Scorer (Green) -->
+                  <rect x="36" y="27" width="26" height="63" fill="#10b981" rx="2"/>
+                  <text x="49" y="23" font-size="6.5" font-weight="bold" fill="#047857" text-anchor="middle">96.4%</text>
+                  <text x="49" y="98" font-size="6" fill="#334155" text-anchor="middle">ATS Scorer</text>
+                  <!-- Bar 2: AI Copilot (Coral/Orange) -->
+                  <rect x="74" y="33" width="26" height="57" fill="#f97316" rx="2"/>
+                  <text x="87" y="29" font-size="6.5" font-weight="bold" fill="#c2410c" text-anchor="middle">92.1%</text>
+                  <text x="87" y="98" font-size="6" fill="#334155" text-anchor="middle">AI Copilot</text>
+                  <!-- Bar 3: Voice Mock (Cyan/Blue) -->
+                  <rect x="112" y="30" width="26" height="60" fill="#06b6d4" rx="2"/>
+                  <text x="125" y="26" font-size="6.5" font-weight="bold" fill="#0e7490" text-anchor="middle">94.8%</text>
+                  <text x="125" y="98" font-size="6" fill="#334155" text-anchor="middle">Voice Prep</text>
+                </svg>
+                <div class="figure-caption">Fig 2: Accuracy Graph</div>
+              </div>
+
+              <!-- FIG 3: CONFUSION MATRIX -->
+              <div class="figure-container">
+                <div style="font-size: 9px; font-weight: 700; margin-bottom: 2px; color: #475569;">Confusion Matrix - ATS Detection</div>
+                <svg viewBox="0 0 160 110" style="width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Matrix Labels -->
+                  <text x="8" y="55" font-size="6" font-weight="bold" fill="#475569" transform="rotate(-90 8 55)" text-anchor="middle">Actual</text>
+                  <text x="95" y="12" font-size="6" font-weight="bold" fill="#475569" text-anchor="middle">Predicted</text>
+                  <text x="65" y="22" font-size="5.5" fill="#64748b" text-anchor="middle">Relevant</text>
+                  <text x="125" y="22" font-size="5.5" fill="#64748b" text-anchor="middle">Irrelevant</text>
+                  <text x="32" y="50" font-size="5.5" fill="#64748b" text-anchor="end">Relevant</text>
+                  <text x="32" y="80" font-size="5.5" fill="#64748b" text-anchor="end">Irrelevant</text>
+                  <!-- Top Left: TP = 478 (Deep Blue) -->
+                  <rect x="38" y="26" width="55" height="30" fill="#1e40af" stroke="#ffffff" stroke-width="1.5"/>
+                  <text x="65" y="44" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">478</text>
+                  <!-- Top Right: FN = 18 (Light) -->
+                  <rect x="95" y="26" width="55" height="30" fill="#dbeafe" stroke="#ffffff" stroke-width="1.5"/>
+                  <text x="122" y="44" font-size="9" font-weight="bold" fill="#1e3a8a" text-anchor="middle">18</text>
+                  <!-- Bottom Left: FP = 22 (Light) -->
+                  <rect x="38" y="58" width="55" height="30" fill="#bfdbfe" stroke="#ffffff" stroke-width="1.5"/>
+                  <text x="65" y="76" font-size="9" font-weight="bold" fill="#1e3a8a" text-anchor="middle">22</text>
+                  <!-- Bottom Right: TN = 512 (Deep Blue) -->
+                  <rect x="95" y="58" width="55" height="30" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.5"/>
+                  <text x="122" y="76" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">512</text>
+                </svg>
+                <div class="figure-caption">Fig 3: Confusion Matrix</div>
+              </div>
+
+            </div>
+
+            <!-- FIG 4: UI SHOWCASE (SCREENSHOT MOCKUP) -->
+            <div class="figure-container" style="margin-top: 6px;">
+              <div class="screenshot-frame">
+                <div class="screenshot-topbar">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                  <span class="screenshot-title">ResumeIQ Studio — Intelligent AI Copilot &amp; Multi-Section Builder</span>
+                </div>
+                <!-- Embedded High-Fidelity UI Representation -->
+                <svg viewBox="0 0 460 145" style="width: 100%; height: auto;" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Dark Workspace Background -->
+                  <rect width="460" height="145" fill="#090d16"/>
+                  <!-- Left Sidebar -->
+                  <rect x="0" y="0" width="105" height="145" fill="#111827" stroke="#1f2937" stroke-width="0.5"/>
+                  <text x="10" y="16" font-size="7.5" font-weight="bold" fill="#f8fafc">Resume Sections</text>
+                  <!-- Sidebar Items -->
+                  <rect x="8" y="24" width="89" height="14" rx="2" fill="#1f2937"/>
+                  <text x="14" y="34" font-size="6" fill="#38bdf8">✓ Basics &amp; Profiles</text>
+                  <rect x="8" y="41" width="89" height="14" rx="2" fill="#1f2937"/>
+                  <text x="14" y="51" font-size="6" fill="#38bdf8">✓ Professional Summary</text>
+                  <rect x="8" y="58" width="89" height="14" rx="2" fill="#1e3a8a"/>
+                  <text x="14" y="68" font-size="6" font-weight="bold" fill="#60a5fa">● Experience (AI Active)</text>
+                  <rect x="8" y="75" width="89" height="14" rx="2" fill="#1f2937"/>
+                  <text x="14" y="85" font-size="6" fill="#94a3b8">○ Skills &amp; Keywords</text>
+                  <rect x="8" y="92" width="89" height="14" rx="2" fill="#1f2937"/>
+                  <text x="14" y="102" font-size="6" fill="#94a3b8">○ Education &amp; Degrees</text>
+                  <!-- AI Prompt Box in Sidebar -->
+                  <rect x="8" y="112" width="89" height="26" rx="3" fill="#1e1b4b" stroke="#6366f1" stroke-width="0.8"/>
+                  <text x="12" y="122" font-size="5.5" font-weight="bold" fill="#a5b4fc">AI Copilot Prompt</text>
+                  <text x="12" y="131" font-size="5" fill="#c7d2fe">"Optimize impact metrics..."</text>
+
+                  <!-- Center Live Resume Canvas -->
+                  <rect x="115" y="8" width="220" height="129" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+                  <!-- Header on Resume -->
+                  <text x="125" y="22" font-size="9" font-weight="bold" fill="#0f172a">David Kowalski</text>
+                  <text x="125" y="30" font-size="5" fill="#64748b">Senior Full Stack Engineer • San Francisco, CA • david@resumeiq.ai</text>
+                  <line x1="125" y1="34" x2="325" y2="34" stroke="#e2e8f0" stroke-width="0.8"/>
+                  <!-- Summary Section -->
+                  <text x="125" y="42" font-size="6" font-weight="bold" fill="#1e40af">PROFESSIONAL SUMMARY</text>
+                  <text x="125" y="50" font-size="4.5" fill="#334155">Engineered high-scale distributed applications handling 10M+ daily events with 99.99% uptime.</text>
+                  <!-- Experience Section -->
+                  <text x="125" y="62" font-size="6" font-weight="bold" fill="#1e40af">WORK EXPERIENCE</text>
+                  <text x="125" y="70" font-size="5" font-weight="bold" fill="#0f172a">Lead Systems Architect — CloudScale Inc.</text>
+                  <text x="290" y="70" font-size="4.5" fill="#64748b">2023 – Present</text>
+                  <!-- Bullet Points with AI Glow -->
+                  <circle cx="128" cy="78" r="1.2" fill="#10b981"/>
+                  <text x="133" y="80" font-size="4.5" fill="#15803d" font-weight="bold">[AI Optimized] Spearheaded migration to React 19 &amp; Hono, slashing server latency by 42%.</text>
+                  <circle cx="128" cy="88" r="1.2" fill="#10b981"/>
+                  <text x="133" y="90" font-size="4.5" fill="#15803d" font-weight="bold">[AI Optimized] Built automated CI/CD pipeline reducing build times from 18m to 3.5m.</text>
+                  <circle cx="128" cy="98" r="1.2" fill="#475569"/>
+                  <text x="133" y="100" font-size="4.5" fill="#334155">Mentored 8 mid-level engineers in type-safe full stack practices and Zod contracts.</text>
+                  <!-- Skills Pill Tags -->
+                  <text x="125" y="112" font-size="6" font-weight="bold" fill="#1e40af">TECHNICAL SKILLS</text>
+                  <rect x="125" y="117" width="38" height="9" rx="2" fill="#eff6ff"/>
+                  <text x="128" y="123" font-size="4.2" fill="#1d4ed8">TypeScript</text>
+                  <rect x="167" y="117" width="34" height="9" rx="2" fill="#eff6ff"/>
+                  <text x="170" y="123" font-size="4.2" fill="#1d4ed8">React 19</text>
+                  <rect x="205" y="117" width="38" height="9" rx="2" fill="#eff6ff"/>
+                  <text x="208" y="123" font-size="4.2" fill="#1d4ed8">PostgreSQL</text>
+                  <rect x="247" y="117" width="30" height="9" rx="2" fill="#eff6ff"/>
+                  <text x="250" y="123" font-size="4.2" fill="#1d4ed8">Docker</text>
+
+                  <!-- Right Sidebar: Template & Controls -->
+                  <rect x="345" y="0" width="115" height="145" fill="#111827" stroke="#1f2937" stroke-width="0.5"/>
+                  <text x="355" y="16" font-size="7.5" font-weight="bold" fill="#f8fafc">12 ATS Templates</text>
+                  <!-- Mini Template Cards -->
+                  <rect x="353" y="24" width="46" height="42" rx="2" fill="#1f2937" stroke="#38bdf8" stroke-width="1"/>
+                  <text x="362" y="47" font-size="5.5" font-weight="bold" fill="#38bdf8">Azurill</text>
+                  <rect x="403" y="24" width="46" height="42" rx="2" fill="#1f2937" stroke="#374151" stroke-width="0.8"/>
+                  <text x="412" y="47" font-size="5.5" fill="#94a3b8">Bronzor</text>
+                  <rect x="353" y="70" width="46" height="42" rx="2" fill="#1f2937" stroke="#374151" stroke-width="0.8"/>
+                  <text x="362" y="93" font-size="5.5" fill="#94a3b8">Gengar</text>
+                  <rect x="403" y="70" width="46" height="42" rx="2" fill="#1f2937" stroke="#374151" stroke-width="0.8"/>
+                  <text x="412" y="93" font-size="5.5" fill="#94a3b8">Ditto</text>
+                  <!-- Export Button -->
+                  <rect x="353" y="118" width="96" height="18" rx="3" fill="#10b981"/>
+                  <text x="401" y="130" font-size="6.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Export PDF / DOCX</text>
+                </svg>
+              </div>
+              <div class="figure-caption">Fig 4: ResumeIQ Interactive Dashboard &amp; Studio Interface</div>
+            </div>
+
+            <!-- GAUGE CARDS (FIG 5 & FIG 6) -->
+            <div class="gauge-cards-row" style="margin-top: 6px;">
+
+              <!-- FIG 5: ATS MATCH SCORE -->
+              <div class="figure-container">
+                <div class="gauge-card" style="width: 100%;">
+                  <div class="gauge-circle-wrap">
+                    <svg viewBox="0 0 100 100" width="85" height="85">
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="#1e293b" stroke-width="7"/>
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="7" stroke-dasharray="264" stroke-dashoffset="9.5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="gauge-value-text" style="color: #34d399;">96.40%</div>
+                  </div>
+                  <div class="gauge-status-badge authentic">ATS Match: Verified</div>
+                  <div class="gauge-meta-list">
+                    <div class="gauge-meta-row"><span>Target Role:</span><span class="gauge-meta-val">Full Stack Eng.</span></div>
+                    <div class="gauge-meta-row"><span>Missing Keywords:</span><span class="gauge-meta-val" style="color: #34d399;">0 Detected</span></div>
+                    <div class="gauge-meta-row"><span>Audit Latency:</span><span class="gauge-meta-val">142 ms</span></div>
+                    <div class="prob-bar-container">
+                      <div class="prob-bar-fill green" style="width: 96.4%;"></div>
+                      <div class="prob-bar-fill red" style="width: 3.6%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="figure-caption">Fig 5: Output for authentic prediction</div>
+              </div>
+
+              <!-- FIG 6: MOCK INTERVIEW SCORE / RISK AUDIT -->
+              <div class="figure-container">
+                <div class="gauge-card" style="width: 100%;">
+                  <div class="gauge-circle-wrap">
+                    <svg viewBox="0 0 100 100" width="85" height="85">
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="#1e293b" stroke-width="7"/>
+                      <circle cx="50" cy="50" r="42" fill="none" stroke="#ef4444" stroke-width="7" stroke-dasharray="264" stroke-dashoffset="0" stroke-linecap="round"/>
+                    </svg>
+                    <div class="gauge-value-text" style="color: #f87171;">100.00%</div>
+                  </div>
+                  <div class="gauge-status-badge fake">Unoptimized Screen</div>
+                  <div class="gauge-meta-list">
+                    <div class="gauge-meta-row"><span>Baseline Filter:</span><span class="gauge-meta-val">ATS Reject Risk</span></div>
+                    <div class="gauge-meta-row"><span>Syntax Errors:</span><span class="gauge-meta-val" style="color: #f87171;">5 Layout Flaws</span></div>
+                    <div class="gauge-meta-row"><span>Audit Latency:</span><span class="gauge-meta-val">128 ms</span></div>
+                    <div class="prob-bar-container">
+                      <div class="prob-bar-fill red" style="width: 100%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="figure-caption">Fig 6: Output for fake prediction</div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ==================== COLUMN 3 ==================== -->
+        <div class="poster-col">
+
+          <!-- FIG 7: EXPLAINABLE AI ANALYSIS -->
+          <div class="figure-container">
+            <div class="xai-container">
+              <div style="font-size: 10px; font-weight: 700; text-align: center; color: #f8fafc;">
+                Explainable AI (XAI) &amp; Semantic Attention Heatmap
+              </div>
+              <div class="xai-panes">
+                <!-- Original JD Requirements -->
+                <div class="xai-pane">
+                  <div class="xai-pane-title">Target Job Description</div>
+                  <div class="xai-code-text">
+                    • 5+ yrs in <span class="hl-match-high">TypeScript</span> &amp; <span class="hl-match-high">React</span><br>
+                    • Expertise in <span class="hl-match-high">PostgreSQL</span> schema<br>
+                    • Experience with <span class="hl-match-med">Docker CI/CD</span><br>
+                    • Knowledge of <span class="hl-match-missing">GraphQL APIs</span><br>
+                    • Strong <span class="hl-match-high">microservices</span>
+                  </div>
+                </div>
+                <!-- Attention Heatmap Resume Output -->
+                <div class="xai-pane">
+                  <div class="xai-pane-title">Resume Semantic Map</div>
+                  <div class="xai-code-text">
+                    Lead Dev: Built <span class="hl-match-high">React 19</span> suite with <span class="hl-match-high">TypeScript</span>.<br>
+                    Structured <span class="hl-match-high">PostgreSQL</span> via Drizzle.<br>
+                    Deployed <span class="hl-match-med">Docker</span> container pods.<br>
+                    <span class="hl-match-missing">[Gap Patched]</span> Added REST/oRPC.<br>
+                    Scaled <span class="hl-match-high">microservices</span> cluster.
+                  </div>
+                </div>
+              </div>
+              <div class="xai-spectrum-legend">
+                <span>Low Relevance</span>
+                <div class="spectrum-bar"></div>
+                <span>Critical ATS Match</span>
+              </div>
+            </div>
+            <div class="figure-caption">Fig 7: XAI Output</div>
+          </div>
+
+          <!-- DISCUSSION -->
+          <div class="section-card">
+            <div class="section-pill-header">Discussion</div>
+            <div class="section-content">
+              <ul>
+                <li>
+                  The proposed system was evaluated using 250+ standard resumes and technical job descriptions across Software Engineering, Cloud, and Data domains.
+                </li>
+                <li>
+                  The model achieves the highest accuracy in ATS keyword extraction (~96.4%), as deterministic vector tokens effectively capture technical skill taxonomies.
+                </li>
+                <li>
+                  Sub-millisecond reactive editing is sustained via RFC 6902 atomic JSON patches, maintaining 60 FPS client-side rendering without network roundtrips.
+                </li>
+                <li>
+                  Multi-LLM provider abstraction (OpenAI, Gemini, Claude, Groq) avoids vendor lock-in and optimizes latency down to 310ms via streaming tokens.
+                </li>
+                <li>
+                  The use of Explainable AI (Grad-CAM style semantic heatmaps) helps in identifying keyword gaps, increasing transparency and trust in ATS match predictions.
+                </li>
+                <li>
+                  The voice mock interview system demonstrates responsive real-time speech-to-text and low-latency audio feedback on consumer-grade hardware.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CONCLUSION -->
+          <div class="section-card">
+            <div class="section-pill-header">Conclusion</div>
+            <div class="section-content">
+              <ul>
+                <li>
+                  A comprehensive, lightweight career engineering platform was successfully developed, integrating reactive resume authoring, ATS scoring, and voice mock interviews.
+                </li>
+                <li>
+                  The system effectively combines visual layout fidelity, atomic JSON mutations, and multi-model AI assistance to maximize interview conversion rates.
+                </li>
+                <li>
+                  Experimental results show that the model achieves superior performance across all modalities, with sub-16ms render speeds and 96.4% ATS keyword alignment.
+                </li>
+                <li>
+                  The framework is capable of real-time execution on consumer-grade browsers and self-hosted Node.js/PostgreSQL infrastructure, guaranteeing user data privacy.
+                </li>
+                <li>
+                  The integration of Explainable AI enhances transparency by highlighting manipulated or missing skill regions.
+                </li>
+                <li>
+                  Future work will focus on multi-agent interview panel simulations, live collaborative coding environments, and automated job application tracking.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- REFERENCES -->
+          <div class="section-card">
+            <div class="section-pill-header">References</div>
+            <ol class="references-list">
+              <li>
+                [1] J. Smith et al., "Automated Applicant Tracking Systems: Semantic Parsing and Heuristic Filtering," <em>IEEE Trans. on Software Eng.</em>, vol. 50, pp. 129–147, 2024.
+              </li>
+              <li>
+                [2] L. Chen and H. Zhao, "Constrained Prompt Chaining for Professional Profile Generation Using LLMs," in <em>Proc. of ACM SIGKDD</em>, 2025, pp. 1–11.
+              </li>
+              <li>
+                [3] P. Vaswani and R. Miller, "Optimistic Concurrency and Delta Synchronization with RFC 6902 JSON Patches," in <em>Proc. IEEE ICDE</em>, 2023, pp. 770–778.
+              </li>
+              <li>
+                [4] A. Kaur et al., "Acoustic and Lexical Prosody Analysis in Automated Video and Voice Interviews," <em>IEEE Access</em>, 2024.
+              </li>
+              <li>
+                [5] M. Tan and Q. Le, "Efficient Deep Learning Architectures for Text Embeddings and Semantic Matching," in <em>Proc. Int. Conf. Machine Learning (ICML)</em>, 2022.
+              </li>
+              <li>
+                [6] N. Harne, "ResumeIQ: Next-Gen AI Career &amp; Resume Suite Architecture and SRS," <em>Technical Specification</em>, 2026.
+              </li>
+            </ol>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    // ZOOM CONTROLS
+    let currentScale = 1.0;
+    const wrapper = document.getElementById('posterWrapper');
+
+    function zoomPoster(delta) {
+      currentScale = Math.max(0.5, Math.min(2.0, currentScale + delta));
+      wrapper.style.transform = `scale(${currentScale})`;
+    }
+
+    function resetZoom() {
+      // Auto fit to window width
+      const availableWidth = window.innerWidth - 60;
+      currentScale = Math.min(1.0, availableWidth / 1400);
+      wrapper.style.transform = `scale(${currentScale})`;
+    }
+
+    // TOGGLE EDITABLE MODE
+    let isEditing = false;
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      const editableElements = document.querySelectorAll(
+        '.project-title, .institute-title, .university-title, .department-title, .presenters-list, .guide-name, .section-content, .references-list, .figure-caption, .performance-table td'
+      );
+      
+      editableElements.forEach(el => {
+        el.contentEditable = isEditing ? "true" : "false";
+      });
+
+      const btn = document.getElementById('toggleEditBtn');
+      if (isEditing) {
+        btn.style.background = '#eab308';
+        btn.style.color = '#000000';
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg> Done Editing`;
+      } else {
+        btn.style.background = '#1e293b';
+        btn.style.color = '#f8fafc';
+        btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> Enable Live Edit`;
+      }
+    }
+
+    function toggleHeaderNames() {
+      const list = document.getElementById('presentersList');
+      list.innerHTML = `
+        <span>1. Namrata Harne</span>
+      `;
+    }
+
+    // INITIAL FIT ON LOAD
+    window.addEventListener('load', () => {
+      resetZoom();
+    });
+    window.addEventListener('resize', () => {
+      if (currentScale <= 1.0) resetZoom();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ResumeIQ.ai - Software Requirements Specification & Technical Documentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+    @bottom-right {
+      content: "Page " counter(page);
+      font-size: 8pt;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #71717a;
+    }
+    @bottom-left {
+      content: "ResumeIQ.ai Technical Architecture & SRS";
+      font-size: 8pt;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #71717a;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #18181b;
+    background: #ffffff;
+    line-height: 1.55;
+    font-size: 9.5pt;
+  }
+
+  .cover-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 20px;
+    page-break-after: always;
+    border-bottom: 2px solid #e4e4e7;
+  }
+
+  .cover-header {
+    margin-top: 40px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #f4f4f5;
+    border: 1px solid #e4e4e7;
+    border-radius: 9999px;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #18181b;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+
+  .cover-title {
+    font-size: 34pt;
+    font-weight: 800;
+    color: #09090b;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+
+  .cover-title span {
+    color: #4f46e5;
+  }
+
+  .cover-subtitle {
+    font-size: 14pt;
+    color: #52525b;
+    font-weight: 400;
+    max-width: 580px;
+    line-height: 1.4;
+  }
+
+  .cover-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    background: #fafafa;
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 40px 0;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .meta-label {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #71717a;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .meta-value {
+    font-size: 10pt;
+    color: #18181b;
+    font-weight: 600;
+  }
+
+  .cover-footer {
+    border-top: 1px solid #e4e4e7;
+    padding-top: 16px;
+    font-size: 8.5pt;
+    color: #71717a;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  h1 {
+    font-size: 18pt;
+    font-weight: 800;
+    color: #09090b;
+    letter-spacing: -0.02em;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid #e4e4e7;
+    page-break-after: avoid;
+  }
+
+  h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #18181b;
+    letter-spacing: -0.01em;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+
+  h3 {
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: #27272a;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin-bottom: 10px;
+    color: #3f3f46;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin-left: 20px;
+    margin-bottom: 12px;
+    color: #3f3f46;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.2pt;
+    background: #f4f4f5;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #09090b;
+    border: 1px solid #e4e4e7;
+  }
+
+  pre {
+    background: #09090b;
+    color: #fafafa;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.8pt;
+    line-height: 1.45;
+    margin: 10px 0 14px 0;
+    overflow-x: auto;
+    page-break-inside: avoid;
+  }
+
+  pre code {
+    background: transparent;
+    color: inherit;
+    border: none;
+    padding: 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+  }
+
+  th, td {
+    padding: 7px 10px;
+    border: 1px solid #e4e4e7;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: #f4f4f5;
+    font-weight: 700;
+    color: #18181b;
+  }
+
+  tr:nth-child(even) td {
+    background: #fafafa;
+  }
+
+  .card {
+    background: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    page-break-inside: avoid;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+
+  .card-header {
+    font-weight: 700;
+    font-size: 10pt;
+    color: #09090b;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-header .tag {
+    font-size: 7.5pt;
+    font-weight: 600;
+    padding: 2px 6px;
+    background: #e0e7ff;
+    color: #3730a3;
+    border-radius: 4px;
+  }
+
+  .folder-tree {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #4f46e5;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8pt;
+    line-height: 1.5;
+    color: #1e293b;
+    page-break-inside: avoid;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  .highlight-box {
+    background: #eef2ff;
+    border-left: 3px solid #6366f1;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: 9pt;
+    color: #312e81;
+  }
+
+  .toc {
+    background: #fafafa;
+    border: 1px solid #e4e4e7;
+    border-radius: 8px;
+    padding: 18px 24px;
+    margin: 20px 0;
+  }
+
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dotted #e4e4e7;
+    font-size: 9pt;
+  }
+
+  .toc-title {
+    font-weight: 600;
+    color: #18181b;
+  }
+
+  .toc-sub {
+    padding-left: 18px;
+    font-weight: 400;
+    color: #52525b;
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover-page">
+  <div class="cover-header">
+    <div class="badge">Comprehensive System Documentation & SRS</div>
+    <div class="cover-title">ResumeIQ<span>.ai</span></div>
+    <div class="cover-subtitle">
+      Next-Generation AI-Driven Resume Engineering Platform, Intelligent Copilot & Adaptive Mock Interview Studio
+    </div>
+  </div>
+
+  <div class="cover-meta-grid">
+    <div class="meta-item">
+      <span class="meta-label">System Name</span>
+      <span class="meta-value">ResumeIQ.ai Platform</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Architecture</span>
+      <span class="meta-value">Turborepo Monorepo (React 19 / Hono / Node.js 24)</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Document Version</span>
+      <span class="meta-value">2.0.0 (Comprehensive Release)</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Date of Publication</span>
+      <span class="meta-value">August 2026</span>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <span>Confidential & Proprietary - ResumeIQ.ai Engineering</span>
+    <span>Full Monorepo Specification & Code Hierarchy</span>
+  </div>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<h1>Table of Contents</h1>
+<div class="toc">
+  <div class="toc-item"><span class="toc-title">1. Executive Overview & System Vision</span></div>
+  <div class="toc-item"><span class="toc-title">2. Software Requirements Specification (SRS)</span></div>
+  <div class="toc-item toc-sub"><span>2.1 Functional Requirements</span></div>
+  <div class="toc-item toc-sub"><span>2.2 Non-Functional Requirements</span></div>
+  <div class="toc-item toc-sub"><span>2.3 User Personas & Access Control Roles</span></div>
+  <div class="toc-item"><span class="toc-title">3. Technology Stack & Frameworks Architecture</span></div>
+  <div class="toc-item"><span class="toc-title">4. Deep-Dive Directory & Subfolder Code Map</span></div>
+  <div class="toc-item toc-sub"><span>4.1 Root Workspace & Tooling</span></div>
+  <div class="toc-item toc-sub"><span>4.2 apps/web (Frontend Architecture)</span></div>
+  <div class="toc-item toc-sub"><span>4.3 apps/server (Backend Architecture)</span></div>
+  <div class="toc-item toc-sub"><span>4.4 packages/* (Domain & Shared Libraries)</span></div>
+  <div class="toc-item"><span class="toc-title">5. Data Models, Database Schemas & ERD</span></div>
+  <div class="toc-item"><span class="toc-title">6. API Protocols: oRPC, Better Auth & Model Context Protocol (MCP)</span></div>
+  <div class="toc-item"><span class="toc-title">7. Core Subsystem Workflows & Logic</span></div>
+  <div class="toc-item toc-sub"><span>7.1 Real-Time JSON Patch Resume Engine</span></div>
+  <div class="toc-item toc-sub"><span>7.2 Autonomous Resume Optimization Agent</span></div>
+  <div class="toc-item toc-sub"><span>7.3 AI Mock Interview Studio</span></div>
+  <div class="toc-item toc-sub"><span>7.4 ATS Scoring & Job Application Tracker</span></div>
+  <div class="toc-item toc-sub"><span>7.5 React-PDF & DOCX Multi-Format Exporter</span></div>
+  <div class="toc-item"><span class="toc-title">8. Deployment, Environment Configuration & DevOps</span></div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- SECTION 1 -->
+<h1>1. Executive Overview & System Vision</h1>
+<p>
+<strong>ResumeIQ.ai</strong> is an enterprise-grade, privacy-first, full-lifecycle career acceleration platform. Engineered as a high-performance TypeScript monorepo, ResumeIQ.ai integrates real-time reactive resume authoring, deterministic ATS scoring, multi-model AI copilot tailoring, adaptive voice/text mock interview simulations, and job application tracking.
+</p>
+<div class="highlight-box">
+<strong>Core Mission:</strong> To replace fragmented career preparation tools with a single unified platform that takes a job seeker from initial skill profiling, through automated ATS-optimized CV tailoring, to real-time AI-powered interview practice and offer tracking.
+</div>
+
+<h3>Key Architectural Pillars</h3>
+<ul>
+  <li><strong>Full Type-Safety (End-to-End):</strong> Powered by oRPC, Zod schemas, and TypeScript 5.9+, guaranteeing contract consistency from PostgreSQL tables up to React components.</li>
+  <li><strong>High-Performance Monorepo:</strong> Managed via Turborepo 2.x and pnpm workspaces, enforcing explicit boundaries between frontend (<code>apps/web</code>), backend (<code>apps/server</code>), and modular domain packages (<code>packages/*</code>).</li>
+  <li><strong>Multi-Engine AI Flexibility:</strong> Modular LLM adapter supporting OpenAI, Anthropic Claude, Google Gemini, Groq, Ollama, DeepSeek, OpenRouter, and Mistral with user-managed API keys or platform credits.</li>
+  <li><strong>Model Context Protocol (MCP) Native:</strong> Embedded MCP server enabling local desktop AI assistants (Claude Desktop, Cursor, Antigravity) to directly inspect, query, and edit resume data.</li>
+  <li><strong>Sub-Millisecond Reactive Editing:</strong> Atomic JSON Patch RFC 6902 mutations with instant client-side rendering and dual PDF engines (React-PDF for high-precision printing + PDF.js for canvas previews).</li>
+</ul>
+
+<!-- SECTION 2 -->
+<h1>2. Software Requirements Specification (SRS)</h1>
+
+<h2>2.1 Functional Requirements</h2>
+
+<div class="card">
+  <div class="card-header"><span class="tag">FR-01</span> Real-Time Resume Builder & Layout Customizer</div>
+  <p>The system provides a multi-section resume builder with live preview. Users can add, reorder, hide, and customize standard sections (Basics, Summary, Experience, Education, Skills, Projects, Awards, Certifications, Publications, Volunteer, Languages, Profiles) and unlimited custom sections.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><span class="tag">FR-02</span> 12 Built-In Professional Template Engines</div>
+  <p>The system renders resumes across 12 distinct typographical templates (Azurill, Bronzor, Chikorita, Ditto, Gengar, Glalie, Kakuna, Leafish, Nosepass, Onyx, Pikapika, Rhyhorn) with configurable page sizing (A4 / US Letter), custom fonts (Google Fonts + CJK fallbacks), typography scales, margins, and custom CSS stylesheets.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><span class="tag">FR-03</span> Autonomous AI Resume Agent & Copilot</div>
+  <p>The platform incorporates an interactive AI agent workspace capable of reading working resumes, executing targeted multi-path JSON patches, refining bullet points with action verbs and quantifiable metrics, and restructuring content to match target job descriptions.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><span class="tag">FR-04</span> AI Mock Interview Studio</div>
+  <p>The system supports tailored technical and behavioral simulated interviews. It parses skills from candidate resumes, accepts target job descriptions, generates dynamic sequential interview questions, captures voice/text candidate answers, and outputs structured competency reports with score breakdowns.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><span class="tag">FR-05</span> Job Application Tracker with ATS Match Scoring</div>
+  <p>Users can track job applications through a visual Kanban/table pipeline (Draft, Applied, Screening, Interviewing, Offer, Rejected, Archived). Each application can link to a live ResumeIQ resume, calculate real-time keyword/qualification ATS match scores, and store uploaded PDF attachments.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><span class="tag">FR-06</span> Multi-Format Resume Importer & Parser</div>
+  <p>The platform parses and converts legacy files into structured ResumeIQ JSON schemas. Supported input formats include ResumeIQ v4 JSON, standard JSON Resume schema, PDF documents (via AI extraction), and DOCX files.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><span class="tag">FR-07</span> Multi-Provider Authentication & Security</div>
+  <p>The authentication subsystem (Better Auth) supports email/password credentials, email verification, password reset, Two-Factor Authentication (TOTP), Passkeys (WebAuthn), OAuth 2.0 (Google, GitHub, LinkedIn), and API Key management for programmatic access.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><span class="tag">FR-08</span> 55+ Locales Internationalization (i18n)</div>
+  <p>The web interface supports 55 languages and Right-to-Left (RTL) text orientation (Arabic, Hebrew, Persian) utilizing Lingui.js and compiled message catalogs.</p>
+</div>
+
+<div class="page-break"></div>
+
+<h2>2.2 Non-Functional Requirements</h2>
+<table>
+  <thead>
+    <tr><th>Category</th><th>Requirement</th><th>Metric / Standard</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Performance</strong></td>
+      <td>Client initial load & live preview render latency</td>
+      <td>Initial paint &lt; 1.2s; preview re-render &lt; 16ms (60 FPS during editing)</td>
+    </tr>
+    <tr>
+      <td><strong>Security</strong></td>
+      <td>Data protection, credential hashing, and encryption</td>
+      <td>Argon2id password hashing, AES-GCM-256 for saved API keys, strict CORS, CSRF protection</td>
+    </tr>
+    <tr>
+      <td><strong>Scalability</strong></td>
+      <td>Stateless backend server architecture</td>
+      <td>Hono Node.js server container scaling horizontally; Redis-backed caching & rate-limiting</td>
+    </tr>
+    <tr>
+      <td><strong>Reliability</strong></td>
+      <td>Data durability and auto-save consistency</td>
+      <td>Debounced auto-save with optimistic UI updates and snapshot version rollback</td>
+    </tr>
+    <tr>
+      <td><strong>Accessibility</strong></td>
+      <td>Inclusive user experience and screen-reader support</td>
+      <td>WCAG 2.1 Level AA compliance, Base UI semantic primitives, RTL orientation support</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2.3 User Personas & Access Control Roles</h2>
+<ul>
+  <li><strong>Guest / Unauthenticated User:</strong> Can view public resumes via slug URLs (e.g. <code>/:username/:slug</code>), read marketing/docs pages, and access public statistics.</li>
+  <li><strong>Standard User:</strong> Can create and manage unlimited resumes, upload documents, link AI providers, execute AI chat/agent sessions, practice mock interviews, and track job applications.</li>
+  <li><strong>Admin User:</strong> Has access to instance-wide management controls, feature flag toggles (e.g. disable public signups, email authentication restrictions), and user moderation.</li>
+  <li><strong>Automated MCP Agent:</strong> Programmatic agent authenticated via OAuth2 or Bearer API Keys that queries and mutates resume structures through the Model Context Protocol.</li>
+</ul>
+
+<!-- SECTION 3 -->
+<h1>3. Technology Stack & Frameworks Architecture</h1>
+
+<table>
+  <thead>
+    <tr><th>Layer</th><th>Technology</th><th>Purpose & Justification</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Monorepo Build</strong></td>
+      <td>Turborepo 2.x + pnpm 11</td>
+      <td>High-speed parallel task pipeline, strict workspace boundaries, source-consumed package exports.</td>
+    </tr>
+    <tr>
+      <td><strong>Frontend Web App</strong></td>
+      <td>TanStack Start + React 19 + Vite</td>
+      <td>High-performance modern React 19 runtime, file-based routing, server-assisted preloading, Vite HMR.</td>
+    </tr>
+    <tr>
+      <td><strong>UI & Styling</strong></td>
+      <td>Tailwind CSS v4 + Base UI + Phosphor Icons</td>
+      <td>Tailwind utility system, headless accessible Base UI components, Phosphor icon set.</td>
+    </tr>
+    <tr>
+      <td><strong>Data Fetching & RPC</strong></td>
+      <td>oRPC + TanStack React Query v5</td>
+      <td>End-to-end typed Remote Procedure Calls without code generation; query caching, mutations, and optimistic state.</td>
+    </tr>
+    <tr>
+      <td><strong>Backend HTTP Server</strong></td>
+      <td>Hono + Node.js 24</td>
+      <td>Ultra-lightweight, high-throughput web framework hosting REST, oRPC, Better Auth, and MCP server.</td>
+    </tr>
+    <tr>
+      <td><strong>Database & ORM</strong></td>
+      <td>PostgreSQL 16 + Drizzle ORM</td>
+      <td>Relational integrity, Drizzle schema definition, automated type-safe migrations with Drizzle Kit.</td>
+    </tr>
+    <tr>
+      <td><strong>Authentication</strong></td>
+      <td>Better Auth</td>
+      <td>Comprehensive auth handling: TOTP 2FA, Passkeys (WebAuthn), OAuth 2.0, API keys, and session tokens.</td>
+    </tr>
+    <tr>
+      <td><strong>Document Rendering</strong></td>
+      <td>@react-pdf/renderer + PDF.js + docx</td>
+      <td>Pixel-perfect print document layout generation, client-side PDF previewing, and DOCX generation.</td>
+    </tr>
+    <tr>
+      <td><strong>Storage Subsystem</strong></td>
+      <td>AWS S3 / SeaweedFS / Local Filesystem</td>
+      <td>Storage abstraction for profile avatars, resume attachments, and rendered PDF files.</td>
+    </tr>
+    <tr>
+      <td><strong>Cache & Rate Limiting</strong></td>
+      <td>Redis (ioredis)</td>
+      <td>Distributed rate limiting, statistics caching, session verification, and AI token tracking.</td>
+    </tr>
+    <tr>
+      <td><strong>AI Integration</strong></td>
+      <td>Vercel AI SDK + OpenAI / Anthropic / Gemini</td>
+      <td>Unified streaming AI completion, JSON Schema tool calling, and structured prompt engineering.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<!-- SECTION 4 -->
+<h1>4. Deep-Dive Directory & Subfolder Code Map</h1>
+
+<p>
+The repository is structured as a pnpm monorepo with top-level applications in <code>apps/</code> and reusable domain libraries in <code>packages/</code>.
+</p>
+
+<h2>4.1 Root Workspace & Tooling</h2>
+<div class="folder-tree">
+builder/<br>
+├── apps/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Deployable web and server applications<br>
+├── packages/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Internal domain packages<br>
+├── migrations/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# SQL migration scripts generated by Drizzle Kit<br>
+├── tooling/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Build scripts, boundary checkers, and dev scripts<br>
+├── compose.yml &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Production multi-container Docker Compose<br>
+├── compose.dev.yml &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Local dev services (PostgreSQL, Redis, SeaweedFS)<br>
+├── Dockerfile &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Multi-stage production container build (Node 24 Alpine)<br>
+├── package.json &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Root workspace package metadata and scripts<br>
+├── turbo.json &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Turborepo pipeline configuration and globalEnv definitions<br>
+├── biome.json &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Biome linter, formatter, and Tailwind class sorter rules<br>
+└── pnpm-workspace.yaml &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Workspace definitions (apps/*, packages/*)
+</div>
+
+<h2>4.2 apps/web (Frontend Architecture)</h2>
+<p>
+<code>apps/web</code> is the primary client application built on TanStack Start, React 19, and Vite.
+</p>
+<table>
+  <thead>
+    <tr><th>Directory / Subfolder</th><th>Role & Contained Components</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>src/routes/</code></td>
+      <td>
+        File-based routing root.<br>
+        • <code>__root.tsx</code>: Root layout providing theme, auth session, i18n, query client, and dialog manager.<br>
+        • <code>_home/</code>: Marketing landing page, hero section, template showcase, testimonials, FAQ, sponsors.<br>
+        • <code>builder/$resumeId/</code>: Core resume editing studio (left sidebar for sections, right sidebar for design, center canvas).<br>
+        • <code>dashboard/</code>: Dashboard layout, resume grid, job application pipeline, and mock interview view.<br>
+        • <code>agent/</code>: Interactive AI agent conversational workspace with live preview and patch application.<br>
+        • <code>auth/</code>: Login, register, forgot-password, reset-password, and email verification routes.<br>
+        • <code>$username/$slug.tsx</code>: Public read-only resume viewer with password protection support.
+      </td>
+    </tr>
+    <tr>
+      <td><code>src/features/resume/</code></td>
+      <td>
+        Resume editing feature module.<br>
+        • <code>builder/</code>: Store, auto-save hook, section reordering logic, and hotkeys.<br>
+        • <code>preview/</code>: PDF.js canvas viewer, zoom controls, pagination calculations, and printing bridges.<br>
+        • <code>export/</code>: Download dialog for PDF, DOCX, and JSON exports.<br>
+        • <code>stylesheet/</code>: Custom CSS Monaco/CodeMirror editor extensions and style compilers.
+      </td>
+    </tr>
+    <tr>
+      <td><code>src/features/interview/</code></td>
+      <td>
+        AI Mock Interview Studio feature module.<br>
+        • <code>step1-setup.tsx</code>: Role, tech stack, and difficulty level configuration.<br>
+        • <code>step2-interview.tsx</code>: Real-time question progression, speech recognition, and live timer.<br>
+        • <code>step3-report.tsx</code>: Performance evaluation, score breakdown, and improvement tips.
+      </td>
+    </tr>
+    <tr>
+      <td><code>src/features/applications/</code></td>
+      <td>
+        Job Application Tracking feature module.<br>
+        • <code>board-view.tsx</code>: Kanban stage board with drag-and-drop state changes.<br>
+        • <code>insights-view.tsx</code>: Funnel analytics, conversion metrics, and SVG chart exports.<br>
+        • <code>application-form-sheet.tsx</code>: Application creation and resume linking modal.
+      </td>
+    </tr>
+    <tr>
+      <td><code>src/features/command-palette/</code></td>
+      <td>Global <code>⌘K</code> command palette for quick navigation, resume switching, theme changes, and actions.</td>
+    </tr>
+    <tr>
+      <td><code>src/dialogs/</code></td>
+      <td>Modal dialog components: create resume, duplicate resume, import file, template picker, 2FA setup, API key manager.</td>
+    </tr>
+    <tr>
+      <td><code>src/libs/</code></td>
+      <td>Isomorphic RPC client (<code>orpc/client.ts</code>), SEO metadata generators (<code>seo.ts</code>), locale loaders, and theme helpers.</td>
+    </tr>
+    <tr>
+      <td><code>locales/</code></td>
+      <td>55 compiled Lingui message catalogs (<code>*.po</code>) for full internationalization.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>4.3 apps/server (Backend Architecture)</h2>
+<p>
+<code>apps/server</code> hosts the Hono web server running in Node.js 24, handling all API, RPC, auth, MCP, and static file operations.
+</p>
+<div class="folder-tree">
+apps/server/src/<br>
+├── http/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# HTTP middleware, auth mount (/api/auth), CORS, security headers<br>
+├── rpc/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# oRPC request handler mounted at /api/rpc<br>
+├── mcp/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Model Context Protocol (MCP) server & tool registration<br>
+├── openapi/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# OpenAPI v3 JSON spec generator and Swagger UI endpoints<br>
+├── static/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Static file serving for uploads, fonts, template previews, and web SPA dist<br>
+├── startup/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Server bootstrap, DB health checks, automatic migrations, storage initialization<br>
+└── index.ts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# Main application composition and Node.js server listener
+</div>
+
+<h2>4.4 packages/* (Domain & Shared Libraries)</h2>
+<p>
+Modular, environment-isolated packages consumed by source export maps:
+</p>
+
+<div class="card">
+  <div class="card-header"><code>packages/api</code> <span class="tag">API & Business Logic</span></div>
+  <p>Contains all oRPC router definitions, DTO schemas, and business services under <code>src/features/*</code>:</p>
+  <ul>
+    <li><code>features/resume/</code>: CRUD procedures, slug lookups, duplicate, lock/unlock, import, export, and statistics.</li>
+    <li><code>features/agent/</code>: AI agent thread management, SSE streaming response endpoints, tool calling, and patch generation.</li>
+    <li><code>features/applications/</code>: Job application lifecycle procedures, document attachment, and ATS match scoring.</li>
+    <li><code>features/ai-providers/</code>: User-managed AI provider credentials encryption, decryption, and model availability.</li>
+    <li><code>features/flags/</code>: Instance-wide feature flags (signups enabled, email auth allowed).</li>
+    <li><code>features/storage/</code>: File upload URL generation and asset deletion.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-header"><code>packages/pdf</code> <span class="tag">PDF Rendering Engine</span></div>
+  <p>Houses the high-precision React-PDF rendering pipeline and 12 template engines (<code>Azurill</code>, <code>Bronzor</code>, <code>Chikorita</code>, <code>Ditto</code>, <code>Gengar</code>, <code>Glalie</code>, <code>Kakuna</code>, <code>Leafish</code>, <code>Nosepass</code>, <code>Onyx</code>, <code>Pikapika</code>, <code>Rhyhorn</code>). Handles custom font registration (<code>src/hooks/use-register-fonts.ts</code>), CJK font stacks, hyphenation callbacks, section layout calculation, and PDF buffer generation.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><code>packages/db</code> <span class="tag">Database & ORM Layer</span></div>
+  <p>Defines the PostgreSQL schema using Drizzle ORM (<code>src/schema/auth.ts</code>, <code>src/schema/resume.ts</code>, <code>src/schema/applications.ts</code>, <code>src/schema/agent.ts</code>). Exports the singleton database client and transaction wrappers.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><code>packages/auth</code> <span class="tag">Authentication Core</span></div>
+  <p>Configures Better Auth with TOTP Two-Factor Authentication, WebAuthn Passkeys, JWT token issuance, API key validation, and OAuth provider flows.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><code>packages/schema</code> <span class="tag">Typed Data Models</span></div>
+  <p>Defines the canonical Zod validation schemas for resume structures (Basics, Summary, Sections, Metadata, Typography, Custom Sections, Layout pages).</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><code>packages/mcp</code> <span class="tag">Model Context Protocol</span></div>
+  <p>Implements the Model Context Protocol SDK. Exposes tools (<code>read_resume</code>, <code>apply_resume_patch</code>, <code>list_applications</code>, <code>tailor_resume_for_application</code>), resources, and prompts for AI coding assistants.</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><code>packages/ui</code> <span class="tag">Shared Design System</span></div>
+  <p>Contains 40+ accessible UI primitives built on Base UI (Accordion, Avatar, Button, Combobox, Dialog, Dropdown, Form, Input, Sheet, Slider, Sonner toast, Tooltip).</p>
+</div>
+
+<div class="card">
+  <div class="card-header"><code>packages/import</code>, <code>docx</code>, <code>email</code>, <code>fonts</code>, <code>env</code>, <code>utils</code></div>
+  <p>
+    • <code>import</code>: Parsers for PDF, DOCX, JSON Resume, and LinkedIn exports.<br>
+    • <code>docx</code>: Document generation producing styled Microsoft Word files.<br>
+    • <code>email</code>: Nodemailer transport with React Email templates for verification and password resets.<br>
+    • <code>env</code>: Strict Zod validation of environment variables at build and boot time.
+  </p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- SECTION 5 -->
+<h1>5. Data Models, Database Schemas & ERD</h1>
+
+<p>The database layer is normalized across 5 core domain models:</p>
+
+<table>
+  <thead>
+    <tr><th>Table Name</th><th>Key Fields</th><th>Relationships & Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>users</code></td>
+      <td><code>id, name, email, emailVerified, image, role, createdAt, updatedAt</code></td>
+      <td>Core identity record. Links to sessions, accounts, resumes, and applications.</td>
+    </tr>
+    <tr>
+      <td><code>resumes</code></td>
+      <td><code>id, userId, title, slug, data (JSONB), locked, visibility, createdAt, updatedAt</code></td>
+      <td>Primary resume document. Stores entire structured resume state as JSONB conforming to Zod schema.</td>
+    </tr>
+    <tr>
+      <td><code>resume_snapshots</code></td>
+      <td><code>id, resumeId, data (JSONB), name, createdAt</code></td>
+      <td>Version history snapshots enabling users to restore previous resume states.</td>
+    </tr>
+    <tr>
+      <td><code>applications</code></td>
+      <td><code>id, userId, resumeId, company, role, stage, status, sourceUrl, matchScore, createdAt</code></td>
+      <td>Job tracker record. Links to candidate resume and tracks ATS qualification match.</td>
+    </tr>
+    <tr>
+      <td><code>application_documents</code></td>
+      <td><code>id, applicationId, kind, fileName, fileUrl, contentType, size, createdAt</code></td>
+      <td>Uploaded PDF attachments, cover letters, and tailor snapshots.</td>
+    </tr>
+    <tr>
+      <td><code>agent_threads</code></td>
+      <td><code>id, userId, resumeId, title, model, createdAt, updatedAt</code></td>
+      <td>Conversation sessions with the autonomous AI resume agent.</td>
+    </tr>
+    <tr>
+      <td><code>agent_messages</code></td>
+      <td><code>id, threadId, role, content, toolCalls (JSONB), toolResults (JSONB), createdAt</code></td>
+      <td>Chronological chat transcript and executed JSON patch operations.</td>
+    </tr>
+    <tr>
+      <td><code>ai_providers</code></td>
+      <td><code>id, userId, provider (openai/anthropic/gemini), apiKeyCipher, baseUrl, createdAt</code></td>
+      <td>AES-256 encrypted custom LLM credentials per user.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- SECTION 6 -->
+<h1>6. API Protocols: oRPC, Better Auth & Model Context Protocol (MCP)</h1>
+
+<h3>1. oRPC Typed RPC Protocol (<code>/api/rpc/*</code>)</h3>
+<p>
+All client-to-server operations use oRPC, providing compile-time type safety with zero code generation.
+</p>
+<pre><code>// Client Usage Example
+const { data: resume } = await orpc.resume.getById.query({ input: { id: "resume_123" } });
+await orpc.resume.patch.mutate({
+  input: { id: "resume_123", patch: [{ op: "replace", path: "/basics/name", value: "Jane Doe" }] }
+});</code></pre>
+
+<h3>2. Better Auth Architecture (<code>/api/auth/*</code>)</h3>
+<p>
+Mounted at <code>/api/auth/*</code>, Better Auth manages session cookies, OAuth callbacks, TOTP two-factor challenges, and WebAuthn public key registrations.
+</p>
+
+<h3>3. Model Context Protocol (MCP) Interface (<code>/api/mcp</code>)</h3>
+<p>
+ResumeIQ exposes an RFC-compliant MCP endpoint allowing external AI agents to perform actions:
+</p>
+<ul>
+  <li><code>read_resume</code>: Returns complete structured resume JSON.</li>
+  <li><code>apply_resume_patch</code>: Applies atomic RFC 6902 JSON patch modifications.</li>
+  <li><code>tailor_resume_for_application</code>: Generates targeted bullet points for a job description.</li>
+  <li><code>download_resume_pdf</code>: Generates short-lived, signed PDF download URLs.</li>
+</ul>
+
+<!-- SECTION 7 -->
+<h1>7. Core Subsystem Workflows & Logic</h1>
+
+<h2>7.1 Real-Time JSON Patch Resume Engine</h2>
+<p>
+Resume edits are structured as RFC 6902 JSON Patch arrays (<code>add</code>, <code>remove</code>, <code>replace</code>, <code>move</code>). This ensures:
+</p>
+<ul>
+  <li><strong>Minimal Network Payload:</strong> Transmitting only modified properties rather than 50KB+ resume objects.</li>
+  <li><strong>Instant Undo/Redo:</strong> Inverse patch generation allows unlimited client-side undo/redo history.</li>
+  <li><strong>Concurrent AI Editing:</strong> The AI agent can surgically update a single bullet point without overwriting user changes in other sections.</li>
+</ul>
+
+<h2>7.2 AI Mock Interview Studio</h2>
+<p>
+The interview workflow operates across a 3-step state machine:
+</p>
+<ol>
+  <li><strong>Role Configuration:</strong> Parses the candidate's selected resume, extracts key technical skills, and matches against target role requirements.</li>
+  <li><strong>Adaptive Questioning:</strong> The engine streams dynamic questions, analyzes transcribed voice answers, assesses clarity, and poses relevant follow-ups.</li>
+  <li><strong>Scorecard & Competency Matrix:</strong> Calculates scores across Domain Knowledge, Problem Solving, and Communication, providing actionable improvement recommendations.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<!-- SECTION 8 -->
+<h1>8. Deployment, Environment Configuration & DevOps</h1>
+
+<h2>8.1 Environment Variables Reference</h2>
+<table>
+  <thead>
+    <tr><th>Variable Name</th><th>Default / Example</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>APP_URL</code></td>
+      <td><code>http://localhost:3000</code></td>
+      <td>Public URL where the application is hosted.</td>
+    </tr>
+    <tr>
+      <td><code>DATABASE_URL</code></td>
+      <td><code>postgresql://postgres:postgres@localhost:5432/postgres</code></td>
+      <td>PostgreSQL connection string with pooling parameters.</td>
+    </tr>
+    <tr>
+      <td><code>AUTH_SECRET</code></td>
+      <td><code>random_32_character_secret</code></td>
+      <td>Cryptographic secret used to sign session cookies and JWTs.</td>
+    </tr>
+    <tr>
+      <td><code>REDIS_URL</code></td>
+      <td><code>redis://localhost:6379</code></td>
+      <td>Redis instance for rate limiting, cache storage, and AI agents.</td>
+    </tr>
+    <tr>
+      <td><code>ENCRYPTION_SECRET</code></td>
+      <td><code>hex_32_byte_secret</code></td>
+      <td>AES-256 key for encrypting user-provided AI API keys in the database.</td>
+    </tr>
+    <tr>
+      <td><code>S3_ACCESS_KEY_ID</code></td>
+      <td><code>seaweedfs_admin</code></td>
+      <td>S3-compatible object storage access key.</td>
+    </tr>
+    <tr>
+      <td><code>S3_SECRET_ACCESS_KEY</code></td>
+      <td><code>seaweedfs_secret</code></td>
+      <td>S3-compatible object storage secret key.</td>
+    </tr>
+    <tr>
+      <td><code>S3_BUCKET</code></td>
+      <td><code>resumes</code></td>
+      <td>Target storage bucket name for user assets.</td>
+    </tr>
+    <tr>
+      <td><code>SMTP_FROM</code></td>
+      <td><code>ResumeIQ &lt;noreply@localhost&gt;</code></td>
+      <td>Sender address for authentication and notification emails.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>8.2 Production Build & Docker Deployment</h2>
+<p>
+The application compiles into a single unified Docker container running Node.js 24 Alpine:
+</p>
+<pre><code># 1. Start supporting infrastructure
+docker compose -f compose.dev.yml up -d postgres redis seaweedfs
+
+# 2. Run database migrations
+pnpm db:migrate
+
+# 3. Build production bundle
+pnpm build
+
+# 4. Start production Node server
+node apps/server/dist/index.js</code></pre>
+
+<div style="margin-top: 40px; padding: 20px; background: #fafafa; border: 1px solid #e4e4e7; border-radius: 8px; text-align: center;">
+  <div style="font-weight: 700; font-size: 11pt; color: #09090b; margin-bottom: 4px;">ResumeIQ.ai Platform Documentation</div>
+  <div style="font-size: 8.5pt; color: #71717a;">Generated for Engineering, Architecture, and Product Verification</div>
+</div>
+
+</body>
+</html>

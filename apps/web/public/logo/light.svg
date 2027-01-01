@@ -1,0 +1,8 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>ResumeAI</title>
+  <rect x="32" y="32" width="448" height="448" rx="96" fill="#FAF7F2" stroke="#EAE4DC" stroke-width="16"/>
+  <!-- Geometric 'RA' Mark -->
+  <path d="M120 140V372H172V280H220L268 372H324L268 268C296 256 312 232 312 196C312 156 280 140 232 140H120ZM172 184H224C244 184 256 190 256 210C256 230 244 236 224 236H172V184Z" fill="#18181B"/>
+  <path d="M352 372H408L336 140H284L248 252H300L312 212L352 340L352 372ZM324 288L348 372H300L324 288Z" fill="#18181B"/>
+  <circle cx="408" cy="148" r="20" fill="#10B981"/>
+</svg>
